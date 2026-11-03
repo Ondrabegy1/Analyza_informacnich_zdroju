@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="" description="">
+	<nodes>
+		<node id="0" name="Line Plot" qualified_name="Orange.widgets.visualize.owlineplot.OWLinePlot" project_name="Orange3" version="" title="Line Plot" position="(262.0, 306.0)" />
+		<node id="1" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="Python Script" position="(107.0, 161.0)" />
+		<node id="2" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Data Table" position="(268.0, 152.0)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="1" sink_node_id="0" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVngIAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZl
+ZFdpZGdldEdlb21ldHJ5lENCAdnQywADAAAAAACHAAAAXgAABIYAAAKdAAAAhwAAAF4AAASGAAAC
+nQAAAAAAAAAABgAAAACHAAAAXgAABIYAAAKdlIwJc2VsZWN0aW9ulF2UjApzaG93X2Vycm9ylImM
+CXNob3dfbWVhbpSIjA1zaG93X3Byb2ZpbGVzlImMCnNob3dfcmFuZ2WUiIwPdmlzdWFsX3NldHRp
+bmdzlH2UjAtfX3ZlcnNpb25fX5RLAYwQY29udGV4dF9zZXR0aW5nc5RdlCiMFW9yYW5nZXdpZGdl
+dC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCWdyb3VwX3ZhcpSMBkty
+aXZrYZRLZYaUaA1LAXWMCmF0dHJpYnV0ZXOUfZQojAVCb2RfMJRLAowFQm9kXzGUSwKMBUJvZF8y
+lEsCjAVCb2RfM5RLAowFQm9kXzSUSwKMBUJvZF81lEsCjAVCb2RfNpRLAowFQm9kXzeUSwKMBUJv
+ZF84lEsCjAVCb2RfOZRLAowGQm9kXzEwlEsCaBhLAXWMBW1ldGFzlH2UjApHSU5JIGluZGV4lEsD
+c3ViaBIpgZR9lChoFX2UKGgXTkr+////hpRoDUsBdWgafZQojAZLcml2a2GUSwGMBUJvZF8wlEsB
+jAVCb2RfMZRLAowFQm9kXzKUSwKMBUJvZF8zlEsCjAVCb2RfNJRLAowFQm9kXzWUSwKMBUJvZF82
+lEsCjAVCb2RfN5RLAowFQm9kXziUSwKMBUJvZF85lEsCjAZCb2RfMTCUSwF1aCd9lHViZXUu
+</properties>
+		<properties node_id="1" format="literal">{'controlAreaVisible': True, 'currentScriptIndex': 0, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01p\x00\x00\x00x\x00\x00\x04\x8f\x00\x00\x02\xb7\x00\x00\x01p\x00\x00\x00x\x00\x00\x04\x8f\x00\x00\x02\xb7\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01p\x00\x00\x00x\x00\x00\x04\x8f\x00\x00\x02\xb7', 'scriptLibrary': [{'name': 'Table from numpy', 'script': 'import numpy as np\n\nfrom Orange.data import (\n    Table,\n    Domain,\n    ContinuousVariable,\n    DiscreteVariable,\n    StringVariable\n)\n\n\n# Počet citací jednotlivých článků\ncitace = np.array(\n    [0, 1, 1, 2, 4, 6, 10, 16, 40, 120],\n    dtype=float\n)\n\nn = len(citace)\ncelkem_citaci = citace.sum()\n\n# Kumulativní podíly\nkumulativni_clanky = np.arange(1, n + 1) / n\nkumulativni_citace = np.cumsum(citace) / celkem_citaci\n\n# Výpočet GINI indexu\nporadi = np.arange(1, n + 1)\n\ngini = np.sum(\n    (2 * poradi - n - 1) * citace\n) / (n * celkem_citaci)\n\nprint("=== GINI INDEX ===")\nprint(f"Počet článků: {n}")\nprint(f"Celkový počet citací: {int(celkem_citaci)}")\nprint(f"GINI index: {gini:.3f}")\nprint(f"GINI index: {gini:.1%}")\n\n\n# Hodnoty pro Lorenzovu křivku\nbody = [0] + list(kumulativni_citace)\n\n# Hodnoty ideálního rovnoměrného rozdělení\nrovnomerne = np.linspace(0, 1, n + 1)\n\n# Atributy grafu: Bod_0 až Bod_10\natributy = [\n    ContinuousVariable(f"Bod_{i}")\n    for i in range(n + 1)\n]\n\n# Kategorie jednotlivých čar\nkrivka = DiscreteVariable(\n    "Krivka",\n    values=[\n        "Lorenzova krivka",\n        "Rovnomerne rozdeleni"\n    ]\n)\n\n# GINI bude viditelný v Data Table jako text\ngini_info = StringVariable("GINI index")\n\ndomain = Domain(\n    attributes=atributy,\n    class_vars=krivka,\n    metas=[gini_info]\n)\n\n# Dva řádky = dvě čáry v Line Plot\ndata = np.array(\n    [\n        body,\n        rovnomerne\n    ],\n    dtype=float\n)\n\nclass_values = np.array(\n    [\n        [0],\n        [1]\n    ],\n    dtype=float\n)\n\nmetas = np.array(\n    [\n        [f"{gini:.3f}"],\n        [f"{gini:.3f}"]\n    ],\n    dtype=object\n)\n\nout_data = Table.from_numpy(\n    domain,\n    data,\n    Y=class_values,\n    metas=metas\n)\n', 'filename': None}], 'scriptText': 'import numpy as np\n\nfrom Orange.data import (\n    Table,\n    Domain,\n    ContinuousVariable,\n    DiscreteVariable,\n    StringVariable\n)\n\n\n# Počet citací jednotlivých článků\ncitace = np.array(\n    [0, 1, 1, 2, 4, 6, 10, 16, 40, 120],\n    dtype=float\n)\n\nn = len(citace)\ncelkem_citaci = citace.sum()\n\n# Kumulativní podíly\nkumulativni_clanky = np.arange(1, n + 1) / n\nkumulativni_citace = np.cumsum(citace) / celkem_citaci\n\n# Výpočet GINI indexu\nporadi = np.arange(1, n + 1)\n\ngini = np.sum(\n    (2 * poradi - n - 1) * citace\n) / (n * celkem_citaci)\n\nprint("=== GINI INDEX ===")\nprint(f"Počet článků: {n}")\nprint(f"Celkový počet citací: {int(celkem_citaci)}")\nprint(f"GINI index: {gini:.3f}")\nprint(f"GINI index: {gini:.1%}")\n\n\n# Hodnoty pro Lorenzovu křivku\nbody = [0] + list(kumulativni_citace)\n\n# Hodnoty ideálního rovnoměrného rozdělení\nrovnomerne = np.linspace(0, 1, n + 1)\n\n# Atributy grafu: Bod_0 až Bod_10\natributy = [\n    ContinuousVariable(f"Bod_{i}")\n    for i in range(n + 1)\n]\n\n# Kategorie jednotlivých čar\nkrivka = DiscreteVariable(\n    "Krivka",\n    values=[\n        "Lorenzova krivka",\n        "Rovnomerne rozdeleni"\n    ]\n)\n\n# GINI bude viditelný v Data Table jako text\ngini_info = StringVariable("GINI index")\n\ndomain = Domain(\n    attributes=atributy,\n    class_vars=krivka,\n    metas=[gini_info]\n)\n\n# Dva řádky = dvě čáry v Line Plot\ndata = np.array(\n    [\n        body,\n        rovnomerne\n    ],\n    dtype=float\n)\n\nclass_values = np.array(\n    [\n        [0],\n        [1]\n    ],\n    dtype=float\n)\n\nmetas = np.array(\n    [\n        [f"{gini:.3f}"],\n        [f"{gini:.3f}"]\n    ],\n    dtype=object\n)\n\nout_data = Table.from_numpy(\n    domain,\n    data,\n    Y=class_values,\n    metas=metas\n)\n', 'splitterState': b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\xa1\x00\x00\x00a\x01\xff\xff\xff\xff\x01\x00\x00\x00\x02\x00', 'vimModeEnabled': False, '__version__': 2}</properties>
+		<properties node_id="2" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01p\x00\x00\x00\x9e\x00\x00\x04\x8f\x00\x00\x02\x91\x00\x00\x01p\x00\x00\x00\x9e\x00\x00\x04\x8f\x00\x00\x02\x91\x00\x00\x00\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01p\x00\x00\x00\x9e\x00\x00\x04\x8f\x00\x00\x02\x91', 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>

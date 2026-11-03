@@ -1,0 +1,3 @@
+Krivka,GINI_index,Bod_0,Bod_1,Bod_2,Bod_3,Bod_4,Bod_5,Bod_6,Bod_7,Bod_8,Bod_9,Bod_10
+Lorenzova_krivka,0.727,0,0,0.005,0.01,0.02,0.04,0.07,0.12,0.2,0.4,1
+Rovnomerne_rozdeleni,0.727,0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1
